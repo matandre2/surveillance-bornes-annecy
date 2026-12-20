@@ -8,7 +8,7 @@ URL = "https://transport.data.gouv.fr/resources/84098/download"
 IDS = ["FREVCE9990711","FREVCE9990712","FREVCE9990731","FREVCE9990732"]
 STATE_PATH = "data/state.json"
 STATUS_PATH = "site/status.json"
-MAX_DATA_AGE = timedelta(hours=3)
+MAX_DATA_AGE = timedelta(hours=5)
 NOW = datetime.now(timezone.utc)
 
 def iso(dt):
