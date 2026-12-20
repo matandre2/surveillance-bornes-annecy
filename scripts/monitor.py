@@ -73,8 +73,10 @@ def main():
         r=rows[pid]
         source_ts=r["_ts"]
         stale=not source_ts or (NOW-source_ts)>MAX_DATA_AGE or source_ts>NOW+timedelta(minutes=5)
-        occ=r["occupation"] if not stale else "inconnu"
-        etat=r["etat"] if not stale else "inconnu"
+        # Keep the last reported state even when its timestamp is old.
+        # "stale" is a freshness warning, not a replacement for that state.
+        occ=r["occupation"]
+        etat=r["etat"]
         prev=old_points.get(pid,{})
         occupied_since=prev.get("occupied_since")
         if occ=="occupe":
