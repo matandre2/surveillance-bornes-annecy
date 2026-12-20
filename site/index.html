@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><title>Bornes Type 2 — Annecy</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#101820;color:#f4f7fa}
+body{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.55rem;margin:0 0 6px}.sub{color:#aab8c5;margin:0 0 22px}
+.card{background:#1b2935;border:1px solid #304252;border-radius:16px;padding:17px;margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.name{font-weight:700;font-size:1.05rem}.id{color:#aab8c5;font-size:.8rem;margin-top:3px}
+.state{font-weight:700;border-radius:20px;padding:6px 11px;background:#344454;white-space:nowrap}
+.free{background:#145b3b}.busy{background:#78451b}.down{background:#713535}
+.meta{color:#bdc8d1;font-size:.88rem;margin-top:12px}
+.note{font-size:.85rem;color:#aab8c5;line-height:1.5;margin-top:22px}
+button{border:0;border-radius:10px;padding:10px 14px;background:#d7e8f6;color:#10202c;font-weight:700}
+</style></head>
+<body>
+<h1>Prises Type 2 — Annecy</h1>
+<p class="sub">Carrefour Énergies · 4 prises AC 22 kW</p>
+<div id="items"><p>Chargement des statuts…</p></div>
+<div class="card"><div class="top"><span id="updated">Dernière actualisation : —</span><button id="refresh">Actualiser</button></div></div>
+<p class="note">Données issues du flux national IRVE. Les informations dépendent de la remontée de l'opérateur et peuvent avoir du retard. « Inconnu » signifie qu'aucune disponibilité fiable n'est fournie. La durée d'occupation est calculée depuis le premier relevé où notre surveillance détecte l'occupation ; elle peut donc être inférieure à la durée réelle.</p>
+<script>
+const ids=["FREVCE9990711","FREVCE9990712","FREVCE9990731","FREVCE9990732"];
+const labels={"FREVCE9990711":"Prise 1","FREVCE9990712":"Prise 2","FREVCE9990731":"Prise 3","FREVCE9990732":"Prise 4"};
+function fmtDuration(ms){let m=Math.max(0,Math.floor(ms/60000)),h=Math.floor(m/60),d=Math.floor(h/24);return d?d+" j "+(h%24)+" h":h? h+" h "+(m%60)+" min":m+" min"}
+function statusLabel(p){if(!p)return ["Inconnu",""];if(p.occupation==="libre"&&p.etat==="en_service")return ["Libre","free"];if(p.occupation==="occupe")return ["Occupée","busy"];if(p.occupation==="reserve")return ["Réservée","busy"];if(p.etat==="hors_service")return ["Hors service","down"];return ["Inconnu",""]}
+async function load(){const root=document.getElementById("items");try{const r=await fetch("./status.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("status");const data=await r.json();root.innerHTML="";for(const id of ids){const p=data.points?.[id],[label,cls]=statusLabel(p),duration=p?.occupied_since?fmtDuration(Date.now()-Date.parse(p.occupied_since)):null;const card=document.createElement("section");card.className="card";card.innerHTML='<div class="top"><div><div class="name">'+labels[id]+'</div><div class="id">'+id+'</div></div><span class="state '+cls+'">'+label+'</span></div><div class="meta">'+(duration&&p.occupation==="occupe"?"Occupée depuis au moins "+duration:"Information : "+(p?.source_time?new Date(p.source_time).toLocaleString("fr-FR"):"indisponible"))+'</div>';root.appendChild(card)}document.getElementById("updated").textContent="Données reçues : "+(data.updated_at?new Date(data.updated_at).toLocaleString("fr-FR"):"—")}catch(e){root.innerHTML="<p>Impossible de charger les statuts pour le moment.</p>"}}
+document.getElementById("refresh").addEventListener("click",load);load();setInterval(load,60000);
+</script></body></html>
