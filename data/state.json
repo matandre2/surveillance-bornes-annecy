@@ -1,4 +1,34 @@
 {
-  "points": {},
-  "notifications_enabled": true
+  "points": {
+    "FREVCE9990711": {
+      "etat": "en_service",
+      "occupation": "libre",
+      "source_time": "2026-12-20 21:42:56.846669+00:00",
+      "occupied_since": null,
+      "stale": false
+    },
+    "FREVCE9990712": {
+      "etat": "inconnu",
+      "occupation": "inconnu",
+      "source_time": "2026-12-20 21:18:51.566914+00:00",
+      "occupied_since": null,
+      "stale": true
+    },
+    "FREVCE9990731": {
+      "etat": "inconnu",
+      "occupation": "inconnu",
+      "source_time": "2026-12-20 21:16:04.430106+00:00",
+      "occupied_since": null,
+      "stale": true
+    },
+    "FREVCE9990732": {
+      "etat": "en_service",
+      "occupation": "libre",
+      "source_time": "2026-12-20 21:43:29.672025+00:00",
+      "occupied_since": null,
+      "stale": false
+    }
+  },
+  "notifications_enabled": true,
+  "last_checked": "2026-12-20T22:05:26Z"
 }
