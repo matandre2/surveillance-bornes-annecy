@@ -1,0 +1,26 @@
+name: Test de détection des disponibilités
+
+on:
+  push:
+    paths:
+      - "scripts/monitor.py"
+      - "scripts/test_monitor.py"
+      - ".github/workflows/test-detection.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier les transitions d'occupation
+        working-directory: scripts
+        run: python -m unittest -v test_monitor.py
