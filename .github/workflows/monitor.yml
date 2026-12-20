@@ -1,6 +1,10 @@
 name: Surveillance des bornes Type 2
 
 on:
+  push:
+    paths:
+      - "scripts/**"
+      - ".github/workflows/monitor.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
