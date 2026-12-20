@@ -39,6 +39,11 @@ def send_ntfy(topic, title, message):
     with urlopen(req,timeout=15) as response:
         if response.status >= 300: raise RuntimeError("ntfy HTTP "+str(response.status))
 
+def is_available_transition(previous_occupation, current_occupation):
+    """Return True only for a real occupied-to-free transition."""
+    return previous_occupation == "occupe" and current_occupation == "libre"
+
+
 def main():
     state=load_json(STATE_PATH,{"points":{},"notifications_enabled":True})
     old_points=state.get("points",{})
@@ -88,7 +93,7 @@ def main():
                "occupied_since":occupied_since,"stale":stale}
         out[pid]=point
         next_points[pid]=point
-        if state.get("notifications_enabled",True) and prev.get("occupation")=="occupe" and occ=="libre":
+        if state.get("notifications_enabled",True) and is_available_transition(prev.get("occupation"), occ):
             send_ntfy(topic,"Prise Type 2 disponible",pid+" est maintenant libre à Carrefour Énergies Annecy.")
     state["points"]=next_points
     state["last_checked"]=iso(NOW)
