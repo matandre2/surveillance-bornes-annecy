@@ -1,0 +1,26 @@
+name: Test notification ntfy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer une notification de test
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "Le secret NTFY_TOPIC est absent."
+            exit 1
+          fi
+          curl --fail --silent --show-error \
+            -H "Title: Test surveillance Allego" \
+            -H "Priority: high" \
+            -H "Tags: white_check_mark" \
+            -d "Notification de test : la liaison GitHub → ntfy fonctionne. Aucune borne n'a changé d'état." \
+            "https://ntfy.sh/$NTFY_TOPIC"
