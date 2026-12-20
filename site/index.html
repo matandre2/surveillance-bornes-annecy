@@ -20,7 +20,7 @@ button{border:0;border-radius:10px;padding:10px 14px;background:#d7e8f6;color:#1
 <h1>Prises Type 2 — Annecy</h1>
 <p class="sub">Carrefour Énergies · 4 prises AC 22 kW</p>
 <div id="items"><p>Chargement des statuts…</p></div>
-<div class="card"><div class="top"><span id="updated">Dernière actualisation : —</span><button id="refresh">Actualiser</button></div></div>
+<div class="card"><div class="top"><span id="updated">Dernière actualisation : —</span><button id="refresh">Nouvelle collecte</button></div></div>
 <p class="note">Données issues du flux national IRVE. Les informations dépendent de la remontée de l'opérateur et peuvent avoir du retard. « Inconnu » signifie qu'aucune disponibilité fiable n'est fournie. La durée d'occupation est calculée depuis le premier relevé où notre surveillance détecte l'occupation ; elle peut donc être inférieure à la durée réelle.</p>
 <script>
 const ids=["FREVCE9990711","FREVCE9990712","FREVCE9990731","FREVCE9990732"];
@@ -28,5 +28,5 @@ const labels={"FREVCE9990711":"Prise 1","FREVCE9990712":"Prise 2","FREVCE9990731
 function fmtDuration(ms){let m=Math.max(0,Math.floor(ms/60000)),h=Math.floor(m/60),d=Math.floor(h/24);return d?d+" j "+(h%24)+" h":h? h+" h "+(m%60)+" min":m+" min"}
 function statusLabel(p){if(!p)return ["Inconnu",""];if(p.occupation==="libre"&&p.etat==="en_service")return ["Libre","free"];if(p.occupation==="occupe")return ["Occupée","busy"];if(p.occupation==="reserve")return ["Réservée","busy"];if(p.etat==="hors_service")return ["Hors service","down"];return ["Inconnu",""]}
 async function load(){const root=document.getElementById("items");try{const r=await fetch("./status.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("status");const data=await r.json();root.innerHTML="";for(const id of ids){const p=data.points?.[id],[label,cls]=statusLabel(p),duration=p?.occupied_since?fmtDuration(Date.now()-Date.parse(p.occupied_since)):null;const card=document.createElement("section");card.className="card";const sourceInfo=p?.source_time?"Dernière remontée : "+new Date(p.source_time).toLocaleString("fr-FR"):"Horodatage indisponible";const freshness=p?.stale?' <strong>· Donnée ancienne (plus de 5 h), à confirmer dans Allego</strong>':"";card.innerHTML='<div class="top"><div><div class="name">'+labels[id]+'</div><div class="id">'+id+'</div></div><span class="state '+cls+'">'+label+'</span></div><div class="meta">'+(duration&&p.occupation==="occupe"?"Occupée depuis au moins "+duration+" · ":"")+sourceInfo+freshness+'</div>';root.appendChild(card)}document.getElementById("updated").textContent="Données reçues : "+(data.updated_at?new Date(data.updated_at).toLocaleString("fr-FR"):"—")}catch(e){root.innerHTML="<p>Impossible de charger les statuts pour le moment.</p>"}}
-document.getElementById("refresh").addEventListener("click",load);load();setInterval(load,60000);
+document.getElementById("refresh").addEventListener("click",()=>{window.open("https://github.com/matandre2/surveillance-bornes-annecy/actions/workflows/monitor.yml","_blank","noopener");});load();setInterval(load,60000);
 </script></body></html>
