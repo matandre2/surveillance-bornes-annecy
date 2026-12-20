@@ -8,6 +8,7 @@ URL = "https://transport.data.gouv.fr/resources/84098/download"
 IDS = ["FREVCE9990711","FREVCE9990712","FREVCE9990731","FREVCE9990732"]
 STATE_PATH = "data/state.json"
 STATUS_PATH = "site/status.json"
+MAX_DATA_AGE = timedelta(hours=3)
 NOW = datetime.now(timezone.utc)
 
 def iso(dt):
@@ -71,7 +72,7 @@ def main():
     for pid in IDS:
         r=rows[pid]
         source_ts=r["_ts"]
-        stale=not source_ts or (NOW-source_ts)>timedelta(minutes=30) or source_ts>NOW+timedelta(minutes=5)
+        stale=not source_ts or (NOW-source_ts)>MAX_DATA_AGE or source_ts>NOW+timedelta(minutes=5)
         occ=r["occupation"] if not stale else "inconnu"
         etat=r["etat"] if not stale else "inconnu"
         prev=old_points.get(pid,{})
