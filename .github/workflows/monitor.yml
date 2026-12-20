@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
       - name: Relever les quatre prises et envoyer les alertes
         env:
-          NTFY_TOPIC: \${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/monitor.py
       - name: Enregistrer les états et le tableau de bord
         run: |
