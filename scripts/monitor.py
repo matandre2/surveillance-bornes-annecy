@@ -43,7 +43,7 @@ def main():
     old_points=state.get("points",{})
     topic=os.environ.get("NTFY_TOPIC","").strip()
     if not topic:
-        raise RuntimeError("Secret NTFY_TOPIC absent ou vide.")
+        print("ATTENTION : secret NTFY_TOPIC non transmis ; les statuts seront mis à jour, mais les notifications ntfy seront désactivées.")
 
     req=Request(URL,headers={"User-Agent":"surveillance-bornes-annecy/1.0"})
     with urlopen(req,timeout=60) as response:
