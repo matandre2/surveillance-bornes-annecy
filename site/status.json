@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T17:08:52Z",
+  "updated_at": "2026-12-21T17:51:22Z",
   "points": {
     "FREVCE9990711": {
       "etat": "en_service",
@@ -10,9 +10,9 @@
     },
     "FREVCE9990712": {
       "etat": "en_service",
-      "occupation": "libre",
-      "source_time": "2026-12-21 16:58:54.710720+00:00",
-      "occupied_since": null,
+      "occupation": "occupe",
+      "source_time": "2026-12-21 17:45:12.783662+00:00",
+      "occupied_since": "2026-12-21T17:51:22Z",
       "stale": false
     },
     "FREVCE9990731": {
@@ -25,7 +25,7 @@
     "FREVCE9990732": {
       "etat": "en_service",
       "occupation": "occupe",
-      "source_time": "2026-12-21 16:27:09.987413+00:00",
+      "source_time": "2026-12-21 17:34:55.945169+00:00",
       "occupied_since": "2026-12-21T17:08:52Z",
       "stale": false
     }
