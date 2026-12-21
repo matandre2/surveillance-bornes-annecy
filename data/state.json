@@ -10,7 +10,7 @@
     "FREVCE9990712": {
       "etat": "en_service",
       "occupation": "libre",
-      "source_time": "2026-12-21 05:09:33.102832+00:00",
+      "source_time": "2026-12-21 07:35:45.377408+00:00",
       "occupied_since": null,
       "stale": false
     },
@@ -30,5 +30,5 @@
     }
   },
   "notifications_enabled": true,
-  "last_checked": "2026-12-21T06:44:22Z"
+  "last_checked": "2026-12-21T08:07:59Z"
 }
