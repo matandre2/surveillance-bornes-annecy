@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-12-21T18:40:48Z",
+  "source_url": "https://transport.data.gouv.fr/resources/84098/download",
+  "source_columns": [
+    "id_pdc_itinerance",
+    "etat_pdc",
+    "occupation_pdc",
+    "horodatage",
+    "etat_prise_type_2",
+    "etat_prise_type_combo_ccs",
+    "etat_prise_type_chademo",
+    "etat_prise_type_ef"
+  ],
+  "points": {
+    "FREVCE9990711": {
+      "id_pdc_itinerance": "FREVCE9990711",
+      "id_pdc_local": "",
+      "id_station_itinerance": "",
+      "id_station_local": "",
+      "nom_operateur": "",
+      "nom_enseigne": "",
+      "adresse_station": "",
+      "coordonneesXY": "",
+      "etat_pdc": "en_service",
+      "occupation_pdc": "occupe",
+      "horodatage": "2026-12-21 15:46:39.406715+00:00"
+    },
+    "FREVCE9990712": {
+      "id_pdc_itinerance": "FREVCE9990712",
+      "id_pdc_local": "",
+      "id_station_itinerance": "",
+      "id_station_local": "",
+      "nom_operateur": "",
+      "nom_enseigne": "",
+      "adresse_station": "",
+      "coordonneesXY": "",
+      "etat_pdc": "en_service",
+      "occupation_pdc": "occupe",
+      "horodatage": "2026-12-21 17:45:12.783662+00:00"
+    },
+    "FREVCE9990731": {
+      "id_pdc_itinerance": "FREVCE9990731",
+      "id_pdc_local": "",
+      "id_station_itinerance": "",
+      "id_station_local": "",
+      "nom_operateur": "",
+      "nom_enseigne": "",
+      "adresse_station": "",
+      "coordonneesXY": "",
+      "etat_pdc": "en_service",
+      "occupation_pdc": "libre",
+      "horodatage": "2026-12-21 16:59:01.279000+00:00"
+    },
+    "FREVCE9990732": {
+      "id_pdc_itinerance": "FREVCE9990732",
+      "id_pdc_local": "",
+      "id_station_itinerance": "",
+      "id_station_local": "",
+      "nom_operateur": "",
+      "nom_enseigne": "",
+      "adresse_station": "",
+      "coordonneesXY": "",
+      "etat_pdc": "en_service",
+      "occupation_pdc": "occupe",
+      "horodatage": "2026-12-21 18:31:53.306296+00:00"
+    }
+  }
+}
