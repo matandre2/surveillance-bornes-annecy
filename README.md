@@ -1,28 +1,31 @@
-# Surveillance des prises Type 2 — Carrefour Énergies Annecy
+# Surveillance des prises Type 2 — Carrefour Drive Annecy
 
-Surveillance des quatre points Type 2 22 kW uniquement :
+Surveillance individuelle des quatre prises Type 2 22 kW du site PlugShare 717076 :
 
-- FREVCE9990711
-- FREVCE9990712
-- FREVCE9990731
-- FREVCE9990732
+- FRALLEGO999071-1
+- FRALLEGO999071-2
+- FRALLEGO999073-1
+- FRALLEGO999073-2
 
-Source : base nationale consolidée IRVE, ressource dynamique officielle :
-https://transport.data.gouv.fr/resources/84098/download
+Source : PlugShare via API.SH, endpoint `GET /plugshare/v1/location?id=717076`.
 
-Le statut affiché dépend des informations publiées par l'opérateur. « Inconnu » ne signifie pas « en panne ». Le rythme GitHub Actions est indicatif et n'est pas garanti en temps réel.
+## Activation / arrêt et consommation
 
-## Configuration requise
+La surveillance est exécutée toutes les cinq minutes uniquement si la variable GitHub Actions `SURVEILLANCE_ACTIVE` vaut exactement `true`. Si elle est absente ou vaut `false`, aucun appel API.SH n'est effectué.
+
+Pour activer ou arrêter la surveillance : dépôt GitHub → Settings → Secrets and variables → Actions → Variables → créer ou modifier `SURVEILLANCE_ACTIVE` avec la valeur `true` ou `false`.
+
+Chaque relevé consomme un crédit API.SH. La clé `APISH_KEY` doit être enregistrée dans Repository secrets, avec un plafond mensuel configuré sur la clé. Le plafond de la clé empêche les appels au-delà de cette limite. À cinq minutes d'intervalle, 900 crédits correspondent à 75 heures de surveillance par mois.
+
+## Secrets requis
 
 Dans Settings → Secrets and variables → Actions → Repository secrets :
 
-- NTFY_TOPIC : sujet ntfy privé créé dans l'application.
+- `APISH_KEY` : clé API.SH (ne jamais la publier).
+- `NTFY_TOPIC` : sujet ntfy privé.
 
-Le sujet ne doit jamais être ajouté au code, à un fichier du dépôt ou à une capture publique.
+Les notifications sont envoyées uniquement lors d'une transition confirmée « occupée → disponible ». Le premier relevé après activation initialise l'état sans envoyer de fausse alerte.
 
 ## Tableau de bord
 
-Une fois GitHub Pages activé, l'adresse sera :
 https://matandre2.github.io/surveillance-bornes-annecy/
-
-Le dépôt est public pour permettre l'hébergement GitHub Pages gratuit. Ne jamais y placer de secret.
