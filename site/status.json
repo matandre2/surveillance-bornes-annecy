@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-12-21T09:09:48Z",
+  "updated_at": "2026-12-21T10:11:03Z",
   "points": {
     "FREVCE9990711": {
       "etat": "en_service",
       "occupation": "occupe",
-      "source_time": "2026-12-21 08:49:50.469116+00:00",
+      "source_time": "2026-12-21 09:32:24.130248+00:00",
       "occupied_since": "2026-12-21T09:09:48Z",
       "stale": false
     },
     "FREVCE9990712": {
       "etat": "en_service",
-      "occupation": "occupe",
-      "source_time": "2026-12-21 09:00:36.049004+00:00",
-      "occupied_since": "2026-12-21T09:09:48Z",
+      "occupation": "libre",
+      "source_time": "2026-12-21 09:32:02.129914+00:00",
+      "occupied_since": null,
       "stale": false
     },
     "FREVCE9990731": {
       "etat": "en_service",
-      "occupation": "libre",
-      "source_time": "2026-12-21 09:06:21.445087+00:00",
-      "occupied_since": null,
+      "occupation": "occupe",
+      "source_time": "2026-12-21 09:19:23.194864+00:00",
+      "occupied_since": "2026-12-21T10:11:03Z",
       "stale": false
     },
     "FREVCE9990732": {
       "etat": "en_service",
       "occupation": "libre",
-      "source_time": "2026-12-21 06:00:08.570689+00:00",
+      "source_time": "2026-12-21 10:10:02.226570+00:00",
       "occupied_since": null,
       "stale": false
     }
