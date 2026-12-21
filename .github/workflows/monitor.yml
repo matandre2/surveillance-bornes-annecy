@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "scripts/monitor.py"
+      - "scripts/test_monitor.py"
+      - "site/index.html"
+      - "README.md"
       - ".github/workflows/monitor.yml"
   schedule:
     - cron: "*/5 * * * *"
@@ -20,6 +23,9 @@ concurrency:
 
 jobs:
   monitor:
+    # La variable SURVEILLANCE_ACTIVE doit être exactement "true".
+    # La restriction à main empêche tout appel API depuis une branche de test.
+    if: github.ref == 'refs/heads/main' && vars.SURVEILLANCE_ACTIVE == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -31,7 +37,9 @@ jobs:
           python-version: "3.12"
       - name: Relever les quatre prises et envoyer les alertes
         env:
+          APISH_KEY: ${{ secrets.APISH_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SURVEILLANCE_ACTIVE: ${{ vars.SURVEILLANCE_ACTIVE }}
         run: python scripts/monitor.py
       - name: Enregistrer les états et le tableau de bord
         run: |
@@ -39,8 +47,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/state.json site/status.json site/diagnostic.json
           if ! git diff --cached --quiet; then
-            git commit -m "Mise à jour des statuts IRVE"
-            # Réconcilier une éventuelle modification arrivée pendant le relevé.
+            git commit -m "Mise à jour des statuts PlugShare"
             for attempt in 1 2 3; do
               git fetch origin main
               git rebase origin/main
@@ -56,6 +63,7 @@ jobs:
 
   deploy:
     needs: monitor
+    if: always() && github.ref == 'refs/heads/main' && (needs.monitor.result == 'success' || github.event_name == 'push')
     runs-on: ubuntu-latest
     permissions:
       pages: write
