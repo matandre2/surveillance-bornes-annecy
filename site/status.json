@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T01:44:48Z",
+  "updated_at": "2026-12-21T02:43:02Z",
   "points": {
     "FREVCE9990711": {
       "etat": "en_service",
@@ -25,7 +25,7 @@
     "FREVCE9990732": {
       "etat": "en_service",
       "occupation": "libre",
-      "source_time": "2026-12-20 21:43:29.672025+00:00",
+      "source_time": "2026-12-21 01:51:48.569943+00:00",
       "occupied_since": null,
       "stale": false
     }
