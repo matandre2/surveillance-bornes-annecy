@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T19:31:08Z",
+  "checked_at": "2026-12-21T19:35:36Z",
   "source_url": "https://transport.data.gouv.fr/resources/84098/download",
   "source_columns": [
     "id_pdc_itinerance",
@@ -61,8 +61,8 @@
       "adresse_station": "",
       "coordonneesXY": "",
       "etat_pdc": "en_service",
-      "occupation_pdc": "occupe",
-      "horodatage": "2026-12-21 18:31:53.306296+00:00"
+      "occupation_pdc": "libre",
+      "horodatage": "2026-12-21 19:32:01.733417+00:00"
     }
   }
 }
