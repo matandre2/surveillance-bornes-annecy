@@ -106,7 +106,7 @@ def main():
     public={"updated_at":iso(NOW),"points":out}
     diagnostic={"checked_at":iso(NOW),"source_url":URL,"source_columns":reader.fieldnames,
                 "points":{pid:rows[pid]["raw"] for pid in IDS}}
-    with open(DIAGNOSTIC_PATH,"w",encoding="utf-8") as f: json.dump(diagnostic,f,ensure_ascii=False,indent=2); f.write("\\n")
+    with open(DIAGNOSTIC_PATH,"w",encoding="utf-8") as f: json.dump(diagnostic,f,ensure_ascii=False,indent=2); f.write("\n")
     with open(STATUS_PATH,"w",encoding="utf-8") as f: json.dump(public,f,ensure_ascii=False,indent=2); f.write("\n")
     print("Statuts traités :",", ".join(pid+"="+out[pid]["occupation"] for pid in IDS))
 
