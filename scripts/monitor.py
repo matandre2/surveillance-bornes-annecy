@@ -8,6 +8,8 @@ URL = "https://transport.data.gouv.fr/resources/84098/download"
 IDS = ["FREVCE9990711","FREVCE9990712","FREVCE9990731","FREVCE9990732"]
 STATE_PATH = "data/state.json"
 STATUS_PATH = "site/status.json"
+DIAGNOSTIC_PATH = "site/diagnostic.json"
+DIAGNOSTIC_FIELDS = ["id_pdc_itinerance", "id_pdc_local", "id_station_itinerance", "id_station_local", "nom_operateur", "nom_enseigne", "adresse_station", "coordonneesXY", "etat_pdc", "occupation_pdc", "horodatage"]
 MAX_DATA_AGE = timedelta(hours=5)
 NOW = datetime.now(timezone.utc)
 
@@ -67,6 +69,7 @@ def main():
                 rows[pid]={"etat":(row.get("etat_pdc") or "inconnu").strip().lower(),
                            "occupation":(row.get("occupation_pdc") or "inconnu").strip().lower(),
                            "source_time":row.get("horodatage","").strip(),
+                           "raw":{field:(row.get(field) or "").strip() for field in DIAGNOSTIC_FIELDS},
                            "_ts":ts}
     missing=[pid for pid in IDS if pid not in rows]
     if missing:
@@ -101,6 +104,9 @@ def main():
     os.makedirs("site",exist_ok=True)
     with open(STATE_PATH,"w",encoding="utf-8") as f: json.dump(state,f,ensure_ascii=False,indent=2); f.write("\n")
     public={"updated_at":iso(NOW),"points":out}
+    diagnostic={"checked_at":iso(NOW),"source_url":URL,"source_columns":reader.fieldnames,
+                "points":{pid:rows[pid]["raw"] for pid in IDS}}
+    with open(DIAGNOSTIC_PATH,"w",encoding="utf-8") as f: json.dump(diagnostic,f,ensure_ascii=False,indent=2); f.write("\\n")
     with open(STATUS_PATH,"w",encoding="utf-8") as f: json.dump(public,f,ensure_ascii=False,indent=2); f.write("\n")
     print("Statuts traités :",", ".join(pid+"="+out[pid]["occupation"] for pid in IDS))
 
