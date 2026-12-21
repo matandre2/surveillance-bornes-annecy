@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T19:25:42Z",
+  "checked_at": "2026-12-21T19:31:08Z",
   "source_url": "https://transport.data.gouv.fr/resources/84098/download",
   "source_columns": [
     "id_pdc_itinerance",
@@ -49,7 +49,7 @@
       "coordonneesXY": "",
       "etat_pdc": "en_service",
       "occupation_pdc": "libre",
-      "horodatage": "2026-12-21 16:59:01.279000+00:00"
+      "horodatage": "2026-12-21 19:29:07.959483+00:00"
     },
     "FREVCE9990732": {
       "id_pdc_itinerance": "FREVCE9990732",
