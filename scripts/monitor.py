@@ -42,9 +42,9 @@ def normalize_available(value):
     return "inconnu"
 
 
-def is_available_transition(previous_occupation, current_occupation):
-    """N'alerter que sur une transition confirmée occupée -> libre."""
-    return previous_occupation == "occupe" and current_occupation == "libre"
+def is_state_transition(previous, current):
+    """Détecte uniquement les changements confirmés entre libre et occupé."""
+    return previous in ("libre", "occupe") and current in ("libre", "occupe") and previous != current
 
 
 def extract_points(payload):
@@ -82,15 +82,14 @@ def extract_points(payload):
     return result
 
 
-def send_ntfy(topic, messages):
-    if not topic or not messages:
+def send_ntfy(topic, lines):
+    if not topic or not lines:
         return
-    body = "\n".join(messages)
     request = Request(
         "https://ntfy.sh/" + topic,
-        data=body.encode("utf-8"),
+        data="\n".join(lines).encode("utf-8"),
         headers={
-            "Title": "Borne Type 2 disponible",
+            "Title": "Changement d'état — bornes Allego",
             "Priority": "high",
             "Tags": "electric_plug",
             "Content-Type": "text/plain; charset=utf-8",
@@ -128,7 +127,7 @@ def main():
     current_time = iso_now()
     current_points = extract_points(payload)
     next_points = {}
-    notifications = []
+    changed = False
 
     for station_id, current in current_points.items():
         previous = previous_points.get(station_id, {})
@@ -140,17 +139,28 @@ def main():
         else:
             occupied_since = None
 
-        point = {
+        next_points[station_id] = {
             **current,
             "occupied_since": occupied_since,
         }
-        next_points[station_id] = point
 
         if (
             state.get("notifications_enabled", True)
-            and is_available_transition(previous.get("occupation"), occupation)
+            and is_state_transition(previous.get("occupation"), occupation)
         ):
-            notifications.append(current["label"] + " est maintenant LIBRE.")
+            changed = True
+
+    # Une seule notification récapitulative si au moins une prise a changé d'état.
+    notification_lines = []
+    if changed:
+        for station_id, point in next_points.items():
+            label = point["label"]
+            current = point["occupation"]
+            previous = previous_points.get(station_id, {}).get("occupation")
+            if is_state_transition(previous, current):
+                notification_lines.append(f"{label} : {previous} => {current}")
+            else:
+                notification_lines.append(f"{label} : {current}")
 
     # N'enregistrer le nouvel état qu'après avoir reçu et validé les quatre prises.
     state["points"] = next_points
@@ -185,15 +195,15 @@ def main():
             json.dump(data, f, ensure_ascii=False, indent=2)
             f.write("\n")
 
-    if state.get("notifications_enabled", True) and notifications:
-        send_ntfy(topic, notifications)
+    if notification_lines:
+        send_ntfy(topic, notification_lines)
 
     print("Source : PlugShare via API.SH")
     print("Relevé effectué :", len(next_points), "prises Type 2")
     for station_id, point in next_points.items():
         print(station_id, point["occupation"], "available=", point["available_raw"])
     print("Données récupérées :", payload.get("fetched_at"), "| cache :", payload.get("cached"))
-    print("Notifications envoyées :", len(notifications) if topic else 0)
+    print("Notification récapitulative envoyée :", bool(notification_lines and topic))
 
 
 if __name__ == "__main__":
