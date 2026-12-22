@@ -1,68 +1,48 @@
 {
-  "checked_at": "2026-12-21T19:35:36Z",
-  "source_url": "https://transport.data.gouv.fr/resources/84098/download",
-  "source_columns": [
-    "id_pdc_itinerance",
-    "etat_pdc",
-    "occupation_pdc",
-    "horodatage",
-    "etat_prise_type_2",
-    "etat_prise_type_combo_ccs",
-    "etat_prise_type_chademo",
-    "etat_prise_type_ef"
-  ],
+  "checked_at": "2026-12-22T15:44:45Z",
+  "fetched_at": "2026-12-22T15:44:45.525Z",
+  "cached": false,
+  "plugshare_location_id": 717076,
+  "station_name": "Carrefour Drive Annecy",
+  "station_count": 10,
+  "available_station_count": 1,
+  "in_use_station_count": 9,
   "points": {
-    "FREVCE9990711": {
-      "id_pdc_itinerance": "FREVCE9990711",
-      "id_pdc_local": "",
-      "id_station_itinerance": "",
-      "id_station_local": "",
-      "nom_operateur": "",
-      "nom_enseigne": "",
-      "adresse_station": "",
-      "coordonneesXY": "",
-      "etat_pdc": "en_service",
-      "occupation_pdc": "occupe",
-      "horodatage": "2026-12-21 15:46:39.406715+00:00"
+    "FRALLEGO999071-1": {
+      "label": "Prise Type 2 – 1",
+      "occupation": "occupe",
+      "available_raw": 2,
+      "status_changed_at": "2026-12-12T07:46:44Z",
+      "kilowatts": null,
+      "plugshare_id": 3601318,
+      "occupied_since": "2026-12-22T15:44:45Z"
     },
-    "FREVCE9990712": {
-      "id_pdc_itinerance": "FREVCE9990712",
-      "id_pdc_local": "",
-      "id_station_itinerance": "",
-      "id_station_local": "",
-      "nom_operateur": "",
-      "nom_enseigne": "",
-      "adresse_station": "",
-      "coordonneesXY": "",
-      "etat_pdc": "en_service",
-      "occupation_pdc": "occupe",
-      "horodatage": "2026-12-21 17:45:12.783662+00:00"
+    "FRALLEGO999071-2": {
+      "label": "Prise Type 2 – 2",
+      "occupation": "occupe",
+      "available_raw": 2,
+      "status_changed_at": "2026-12-19T02:50:45Z",
+      "kilowatts": 22,
+      "plugshare_id": 2060393,
+      "occupied_since": "2026-12-22T15:44:45Z"
     },
-    "FREVCE9990731": {
-      "id_pdc_itinerance": "FREVCE9990731",
-      "id_pdc_local": "",
-      "id_station_itinerance": "",
-      "id_station_local": "",
-      "nom_operateur": "",
-      "nom_enseigne": "",
-      "adresse_station": "",
-      "coordonneesXY": "",
-      "etat_pdc": "en_service",
-      "occupation_pdc": "libre",
-      "horodatage": "2026-12-21 19:29:07.959483+00:00"
+    "FRALLEGO999073-1": {
+      "label": "Prise Type 2 – 3",
+      "occupation": "libre",
+      "available_raw": 1,
+      "status_changed_at": "2026-12-14T06:22:20Z",
+      "kilowatts": null,
+      "plugshare_id": 3601320,
+      "occupied_since": null
     },
-    "FREVCE9990732": {
-      "id_pdc_itinerance": "FREVCE9990732",
-      "id_pdc_local": "",
-      "id_station_itinerance": "",
-      "id_station_local": "",
-      "nom_operateur": "",
-      "nom_enseigne": "",
-      "adresse_station": "",
-      "coordonneesXY": "",
-      "etat_pdc": "en_service",
-      "occupation_pdc": "libre",
-      "horodatage": "2026-12-21 19:32:01.733417+00:00"
+    "FRALLEGO999073-2": {
+      "label": "Prise Type 2 – 4",
+      "occupation": "occupe",
+      "available_raw": 2,
+      "status_changed_at": "2026-12-17T04:17:56Z",
+      "kilowatts": 22,
+      "plugshare_id": 2060394,
+      "occupied_since": "2026-12-22T15:44:45Z"
     }
   }
 }

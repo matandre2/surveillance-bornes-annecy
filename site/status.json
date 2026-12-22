@@ -1,33 +1,44 @@
 {
-  "updated_at": "2026-12-21T19:35:36Z",
+  "updated_at": "2026-12-22T15:44:45Z",
+  "fetched_at": "2026-12-22T15:44:45.525Z",
+  "cached": false,
+  "source": "PlugShare via API.SH",
   "points": {
-    "FREVCE9990711": {
-      "etat": "en_service",
+    "FRALLEGO999071-1": {
+      "label": "Prise Type 2 – 1",
       "occupation": "occupe",
-      "source_time": "2026-12-21 15:46:39.406715+00:00",
-      "occupied_since": "2026-12-21T12:37:58Z",
-      "stale": false
+      "available_raw": 2,
+      "status_changed_at": "2026-12-12T07:46:44Z",
+      "kilowatts": null,
+      "plugshare_id": 3601318,
+      "occupied_since": "2026-12-22T15:44:45Z"
     },
-    "FREVCE9990712": {
-      "etat": "en_service",
+    "FRALLEGO999071-2": {
+      "label": "Prise Type 2 – 2",
       "occupation": "occupe",
-      "source_time": "2026-12-21 17:45:12.783662+00:00",
-      "occupied_since": "2026-12-21T17:51:22Z",
-      "stale": false
+      "available_raw": 2,
+      "status_changed_at": "2026-12-19T02:50:45Z",
+      "kilowatts": 22,
+      "plugshare_id": 2060393,
+      "occupied_since": "2026-12-22T15:44:45Z"
     },
-    "FREVCE9990731": {
-      "etat": "en_service",
+    "FRALLEGO999073-1": {
+      "label": "Prise Type 2 – 3",
       "occupation": "libre",
-      "source_time": "2026-12-21 19:29:07.959483+00:00",
-      "occupied_since": null,
-      "stale": false
+      "available_raw": 1,
+      "status_changed_at": "2026-12-14T06:22:20Z",
+      "kilowatts": null,
+      "plugshare_id": 3601320,
+      "occupied_since": null
     },
-    "FREVCE9990732": {
-      "etat": "en_service",
-      "occupation": "libre",
-      "source_time": "2026-12-21 19:32:01.733417+00:00",
-      "occupied_since": null,
-      "stale": false
+    "FRALLEGO999073-2": {
+      "label": "Prise Type 2 – 4",
+      "occupation": "occupe",
+      "available_raw": 2,
+      "status_changed_at": "2026-12-17T04:17:56Z",
+      "kilowatts": 22,
+      "plugshare_id": 2060394,
+      "occupied_since": "2026-12-22T15:44:45Z"
     }
   }
 }
