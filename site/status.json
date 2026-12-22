@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-22T16:04:50Z",
-  "fetched_at": "2026-12-22T16:04:50.627Z",
-  "cached": false,
+  "updated_at": "2026-12-22T16:05:40Z",
+  "fetched_at": "2026-12-22T16:01:25.634Z",
+  "cached": true,
   "source": "PlugShare via API.SH",
   "points": {
     "FRALLEGO999071-1": {
-      "label": "Borne 1-1",
+      "label": "999071-1",
       "occupation": "libre",
       "available_raw": 1,
       "status_changed_at": "2026-12-12T07:46:44Z",
@@ -14,7 +14,7 @@
       "occupied_since": null
     },
     "FRALLEGO999071-2": {
-      "label": "Borne 1-2",
+      "label": "999071-2",
       "occupation": "occupe",
       "available_raw": 2,
       "status_changed_at": "2026-12-19T02:50:45Z",
@@ -23,7 +23,7 @@
       "occupied_since": "2026-12-22T15:44:45Z"
     },
     "FRALLEGO999073-1": {
-      "label": "Borne 2-1",
+      "label": "999073-1",
       "occupation": "occupe",
       "available_raw": 2,
       "status_changed_at": "2026-12-14T06:22:20Z",
@@ -32,7 +32,7 @@
       "occupied_since": "2026-12-22T16:01:25Z"
     },
     "FRALLEGO999073-2": {
-      "label": "Borne 2-2",
+      "label": "999073-2",
       "occupation": "occupe",
       "available_raw": 2,
       "status_changed_at": "2026-12-17T04:17:56Z",
