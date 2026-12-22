@@ -14,10 +14,10 @@ DIAGNOSTIC_PATH = "site/diagnostic.json"
 
 # Identifiants PlugShare (network_station_id) des quatre prises Type 2 22 kW.
 POINTS = {
-    "FRALLEGO999071-1": "Borne 1-1",
-    "FRALLEGO999071-2": "Borne 1-2",
-    "FRALLEGO999073-1": "Borne 2-1",
-    "FRALLEGO999073-2": "Borne 2-2",
+    "FRALLEGO999071-1": "999071-1",
+    "FRALLEGO999071-2": "999071-2",
+    "FRALLEGO999073-1": "999073-1",
+    "FRALLEGO999073-2": "999073-2",
 }
 
 
