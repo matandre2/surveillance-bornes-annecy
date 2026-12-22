@@ -8,8 +8,6 @@ on:
       - "site/index.html"
       - "README.md"
       - ".github/workflows/monitor.yml"
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,9 +21,8 @@ concurrency:
 
 jobs:
   monitor:
-    # La variable SURVEILLANCE_ACTIVE doit être exactement "true".
-    # La restriction à main empêche tout appel API depuis une branche de test.
-    if: github.ref == 'refs/heads/main' && vars.SURVEILLANCE_ACTIVE == 'true'
+    # Les relevés sont déclenchés exclusivement par le Worker Cloudflare.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.SURVEILLANCE_ACTIVE == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
