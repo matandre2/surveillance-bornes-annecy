@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-22T16:01:25Z",
-  "fetched_at": "2026-12-22T16:01:25.634Z",
+  "checked_at": "2026-12-22T16:04:50Z",
+  "fetched_at": "2026-12-22T16:04:50.627Z",
   "cached": false,
   "plugshare_location_id": 717076,
   "station_name": "Carrefour Drive Annecy",
   "station_count": 10,
-  "available_station_count": 5,
-  "in_use_station_count": 5,
+  "available_station_count": 4,
+  "in_use_station_count": 6,
   "points": {
     "FRALLEGO999071-1": {
-      "label": "Prise Type 2 – 1",
+      "label": "Borne 1-1",
       "occupation": "libre",
       "available_raw": 1,
       "status_changed_at": "2026-12-12T07:46:44Z",
@@ -18,7 +18,7 @@
       "occupied_since": null
     },
     "FRALLEGO999071-2": {
-      "label": "Prise Type 2 – 2",
+      "label": "Borne 1-2",
       "occupation": "occupe",
       "available_raw": 2,
       "status_changed_at": "2026-12-19T02:50:45Z",
@@ -27,7 +27,7 @@
       "occupied_since": "2026-12-22T15:44:45Z"
     },
     "FRALLEGO999073-1": {
-      "label": "Prise Type 2 – 3",
+      "label": "Borne 2-1",
       "occupation": "occupe",
       "available_raw": 2,
       "status_changed_at": "2026-12-14T06:22:20Z",
@@ -36,7 +36,7 @@
       "occupied_since": "2026-12-22T16:01:25Z"
     },
     "FRALLEGO999073-2": {
-      "label": "Prise Type 2 – 4",
+      "label": "Borne 2-2",
       "occupation": "occupe",
       "available_raw": 2,
       "status_changed_at": "2026-12-17T04:17:56Z",
