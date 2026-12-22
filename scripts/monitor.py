@@ -14,10 +14,10 @@ DIAGNOSTIC_PATH = "site/diagnostic.json"
 
 # Identifiants PlugShare (network_station_id) des quatre prises Type 2 22 kW.
 POINTS = {
-    "FRALLEGO999071-1": "Prise Type 2 – 1",
-    "FRALLEGO999071-2": "Prise Type 2 – 2",
-    "FRALLEGO999073-1": "Prise Type 2 – 3",
-    "FRALLEGO999073-2": "Prise Type 2 – 4",
+    "FRALLEGO999071-1": "Borne 1-1",
+    "FRALLEGO999071-2": "Borne 1-2",
+    "FRALLEGO999073-1": "Borne 2-1",
+    "FRALLEGO999073-2": "Borne 2-2",
 }
 
 
@@ -90,7 +90,7 @@ def send_ntfy(topic, messages):
         "https://ntfy.sh/" + topic,
         data=body.encode("utf-8"),
         headers={
-            "Title": "Prise Type 2 disponible",
+            "Title": "Borne Type 2 disponible",
             "Priority": "high",
             "Tags": "electric_plug",
             "Content-Type": "text/plain; charset=utf-8",
