@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-API_URL = "https://api.api.sh/plugshare/v1/location?id=717076"
+API_URL = "https://api.api.sh/plugshare/v1/location?id=717076&fresh=1"
 STATE_PATH = "data/state.json"
 STATUS_PATH = "site/status.json"
 DIAGNOSTIC_PATH = "site/diagnostic.json"
