@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Surveillance des quatre prises Type 2 du Carrefour Drive Annecy via PlugShare/API.SH."""
+
 import json
 import os
 import sys
@@ -33,7 +34,7 @@ return default
 
 
 def normalize_available(value):
-"""API.SH/PlugShare: 1 = disponible, 2 = occupée."""
+"""1 = disponible, 2 = occupée."""
 if value == 1 or value == "1":
 return "libre"
 if value == 2 or value == "2":
@@ -51,7 +52,7 @@ return {
 
 
 def is_state_transition(previous, current):
-"""Détecte uniquement les changements confirmés entre libre et occupé."""
+"""Détecte les changements confirmés entre libre et occupé."""
 return (
 previous in ("libre", "occupe")
 and current in ("libre", "occupe")
@@ -68,26 +69,36 @@ if not isinstance(stations, list):
 raise RuntimeError("Réponse API invalide : liste stations absente.")
 
 found = {}
+
 for station in stations:
 if not isinstance(station, dict):
 continue
+
 station_id = station.get("network_station_id") or station.get("name")
+
 if station_id in POINTS:
 if station_id in found:
 raise RuntimeError(
-"Identifiant de prise en double dans la réponse : " + station_id
+"Identifiant de prise en double : " + station_id
 )
 found[station_id] = station
 
-missing = [station_id for station_id in POINTS if station_id not in found]
+missing = [
+station_id
+for station_id in POINTS
+if station_id not in found
+]
+
 if missing:
 raise RuntimeError(
-"Prises Type 2 absentes de la réponse PlugShare : " + ", ".join(missing)
+"Prises absentes de la réponse PlugShare : " + ", ".join(missing)
 )
 
 result = {}
+
 for station_id, label in POINTS.items():
 station = found[station_id]
+
 result[station_id] = {
 "label": label,
 "occupation": normalize_available(station.get("available")),
@@ -96,6 +107,7 @@ result[station_id] = {
 "kilowatts": station.get("kilowatts"),
 "plugshare_id": station.get("id"),
 }
+
 return result
 
 
@@ -117,7 +129,9 @@ method="POST",
 
 with urlopen(request, timeout=20) as response:
 if response.status >= 300:
-raise RuntimeError("Échec de l'envoi ntfy : HTTP " + str(response.status))
+raise RuntimeError(
+"Échec de l'envoi ntfy : HTTP " + str(response.status)
+)
 
 
 def main():
@@ -126,15 +140,20 @@ print("Surveillance désactivée : aucun appel API.SH effectué (0 crédit conso
 return
 
 api_key = os.environ.get("APISH_KEY", "").strip()
+
 if not api_key:
 raise RuntimeError("Secret APISH_KEY absent.")
 
-state = load_json(STATE_PATH, {"points": {}, "notifications_enabled": True})
+state = load_json(
+STATE_PATH,
+{"points": {}, "notifications_enabled": True}
+)
+
 previous_points = state.get("points", {})
 topic = os.environ.get("NTFY_TOPIC", "").strip()
 
 if not topic:
-print("ATTENTION : secret NTFY_TOPIC absent ; les statuts seront relevés sans notification.")
+print("ATTENTION : secret NTFY_TOPIC absent ; aucune notification ne sera envoyée.")
 
 request = Request(
 API_URL,
@@ -149,12 +168,14 @@ payload = json.loads(response.read().decode("utf-8"))
 
 current_time = iso_now()
 current_points = extract_points(payload)
+
 next_points = {}
 changed = False
 
 for station_id, current in current_points.items():
 previous = previous_points.get(station_id, {})
 occupation = current["occupation"]
+
 occupied_since = previous.get("occupied_since")
 
 if occupation == "occupe":
@@ -224,7 +245,10 @@ diagnostic = {
 "points": next_points,
 }
 
-for path, data in ((STATUS_PATH, public), (DIAGNOSTIC_PATH, diagnostic)):
+for path, data in (
+(STATUS_PATH, public),
+(DIAGNOSTIC_PATH, diagnostic),
+):
 with open(path, "w", encoding="utf-8") as f:
 json.dump(data, f, ensure_ascii=False, indent=2)
 f.write("\n")
@@ -243,14 +267,28 @@ point["occupation"],
 point["available_raw"],
 )
 
-print("Données récupérées :", payload.get("fetched_at"), "| cache :", payload.get("cached"))
-print("Notification récapitulative envoyée :", bool(notification_lines and topic))
+print(
+"Données récupérées :",
+payload.get("fetched_at"),
+"| cache :",
+payload.get("cached"),
+)
+
+print(
+"Notification récapitulative envoyée :",
+bool(notification_lines and topic),
+)
 
 
 if __name__ == "__main__":
 try:
 main()
-except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as error:
+except (
+HTTPError,
+URLError,
+TimeoutError,
+json.JSONDecodeError,
+RuntimeError,
+) as error:
 print("Erreur de surveillance :", error, file=sys.stderr)
 sys.exit(1)
-
