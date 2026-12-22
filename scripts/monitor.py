@@ -89,7 +89,7 @@ def send_ntfy(topic, lines):
         "https://ntfy.sh/" + topic,
         data="\n".join(lines).encode("utf-8"),
         headers={
-            "Title": "Changement d'état — bornes Allego",
+            "Title": "Changement d'état - bornes Allego",
             "Priority": "high",
             "Tags": "electric_plug",
             "Content-Type": "text/plain; charset=utf-8",
