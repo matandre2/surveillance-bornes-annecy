@@ -2,12 +2,12 @@
   "points": {
     "FRALLEGO999071-1": {
       "label": "999071-1",
-      "occupation": "libre",
-      "available_raw": 1,
+      "occupation": "occupe",
+      "available_raw": 2,
       "status_changed_at": "2026-12-12T07:46:44Z",
       "kilowatts": null,
       "plugshare_id": 3601318,
-      "occupied_since": null
+      "occupied_since": "2026-12-22T16:10:51Z"
     },
     "FRALLEGO999071-2": {
       "label": "999071-2",
@@ -20,12 +20,12 @@
     },
     "FRALLEGO999073-1": {
       "label": "999073-1",
-      "occupation": "occupe",
-      "available_raw": 2,
+      "occupation": "libre",
+      "available_raw": 1,
       "status_changed_at": "2026-12-14T06:22:20Z",
       "kilowatts": null,
       "plugshare_id": 3601320,
-      "occupied_since": "2026-12-22T16:01:25Z"
+      "occupied_since": null
     },
     "FRALLEGO999073-2": {
       "label": "999073-2",
@@ -38,6 +38,6 @@
     }
   },
   "notifications_enabled": true,
-  "last_checked": "2026-12-22T16:05:40Z",
+  "last_checked": "2026-12-22T16:10:51Z",
   "source": "PlugShare via API.SH"
 }
