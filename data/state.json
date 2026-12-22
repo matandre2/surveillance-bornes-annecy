@@ -2,12 +2,12 @@
   "points": {
     "FRALLEGO999071-1": {
       "label": "Prise Type 2 – 1",
-      "occupation": "occupe",
-      "available_raw": 2,
+      "occupation": "libre",
+      "available_raw": 1,
       "status_changed_at": "2026-12-12T07:46:44Z",
       "kilowatts": null,
       "plugshare_id": 3601318,
-      "occupied_since": "2026-12-22T15:55:38Z"
+      "occupied_since": null
     },
     "FRALLEGO999071-2": {
       "label": "Prise Type 2 – 2",
@@ -20,12 +20,12 @@
     },
     "FRALLEGO999073-1": {
       "label": "Prise Type 2 – 3",
-      "occupation": "libre",
-      "available_raw": 1,
+      "occupation": "occupe",
+      "available_raw": 2,
       "status_changed_at": "2026-12-14T06:22:20Z",
       "kilowatts": null,
       "plugshare_id": 3601320,
-      "occupied_since": null
+      "occupied_since": "2026-12-22T16:01:25Z"
     },
     "FRALLEGO999073-2": {
       "label": "Prise Type 2 – 4",
@@ -38,6 +38,6 @@
     }
   },
   "notifications_enabled": true,
-  "last_checked": "2026-12-22T15:55:38Z",
+  "last_checked": "2026-12-22T16:01:25Z",
   "source": "PlugShare via API.SH"
 }
