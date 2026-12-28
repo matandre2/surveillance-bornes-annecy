@@ -11,12 +11,12 @@
     },
     "FRALLEGO999071-2": {
       "label": "999071-2",
-      "occupation": "occupe",
-      "available_raw": 2,
+      "occupation": "libre",
+      "available_raw": 1,
       "status_changed_at": "2026-12-26T21:08:27Z",
       "kilowatts": 22,
       "plugshare_id": 2060393,
-      "occupied_since": "2026-12-28T14:58:55Z"
+      "occupied_since": null
     },
     "FRALLEGO999073-1": {
       "label": "999073-1",
@@ -38,6 +38,6 @@
     }
   },
   "notifications_enabled": true,
-  "last_checked": "2026-12-28T15:47:52Z",
+  "last_checked": "2026-12-28T15:48:50Z",
   "source": "PlugShare via API.SH"
 }
