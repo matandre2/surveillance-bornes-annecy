@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T16:51:49Z",
-  "fetched_at": "2026-12-28T16:51:49.925Z",
+  "updated_at": "2026-12-28T16:52:51Z",
+  "fetched_at": "2026-12-28T16:52:51.132Z",
   "cached": false,
   "source": "PlugShare via API.SH",
   "points": {
@@ -15,12 +15,12 @@
     },
     "FRALLEGO999071-2": {
       "label": "999071-2",
-      "occupation": "occupe",
-      "available_raw": 2,
+      "occupation": "libre",
+      "available_raw": 1,
       "status_changed_at": "2026-12-26T21:08:27Z",
       "kilowatts": 22,
       "plugshare_id": 2060393,
-      "occupied_since": "2026-12-28T15:53:52Z"
+      "occupied_since": null
     },
     "FRALLEGO999073-1": {
       "label": "999073-1",
