@@ -14,10 +14,10 @@ STATUS_PATH = "site/status.json"
 DIAGNOSTIC_PATH = "site/diagnostic.json"
 
 POINTS = {
-    "FRALLEGO999071-1": "999071-1",
-    "FRALLEGO999071-2": "999071-2",
-    "FRALLEGO999073-1": "999073-1",
-    "FRALLEGO999073-2": "999073-2",
+    "FRALLEGO999071-1": "71-1",
+    "FRALLEGO999071-2": "71-2",
+    "FRALLEGO999073-1": "73-1",
+    "FRALLEGO999073-2": "73-2",
 }
 
 
