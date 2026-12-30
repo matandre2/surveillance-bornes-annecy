@@ -205,12 +205,22 @@ def main():
             previous = previous_points.get(station_id, {}).get("occupation")
 
             if is_state_transition(previous, current):
+                previous_display = display_occupation(previous)
+                current_display = display_occupation(current)
+                previous_dot = "🟢" if previous == "libre" else "🔴"
+                current_dot = "🟢" if current == "libre" else "🔴"
                 notification_lines.append(
-                    f"{label} : {display_occupation(previous)} => {display_occupation(current)}"
+                    f"{current_dot} {label} : {previous_dot} {previous_display} → {current_dot} {current_display}"
                 )
             else:
+                current_display = display_occupation(current)
+                current_dot = {
+                    "libre": "🟢",
+                    "occupe": "🔴",
+                    "inconnu": "⚪",
+                }.get(current, "⚪")
                 notification_lines.append(
-                    f"{label} : {display_occupation(current)}"
+                    f"{current_dot} {label} : {current_display}"
                 )
 
     # Enregistrement des états après validation des quatre prises.
