@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-31T15:59:04Z",
-  "fetched_at": "2026-12-31T15:59:04.313Z",
+  "checked_at": "2026-12-31T16:00:09Z",
+  "fetched_at": "2026-12-31T16:00:09.756Z",
   "cached": false,
   "plugshare_location_id": 717076,
   "station_name": "Carrefour Drive Annecy",
   "station_count": 10,
-  "available_station_count": 4,
-  "in_use_station_count": 6,
+  "available_station_count": 5,
+  "in_use_station_count": 5,
   "points": {
     "FRALLEGO999071-1": {
       "label": "71-1",
