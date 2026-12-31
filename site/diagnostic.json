@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-31T08:18:51Z",
-  "fetched_at": "2026-12-31T08:18:51.502Z",
+  "checked_at": "2026-12-31T08:19:49Z",
+  "fetched_at": "2026-12-31T08:19:49.237Z",
   "cached": false,
   "plugshare_location_id": 717076,
   "station_name": "Carrefour Drive Annecy",
   "station_count": 10,
-  "available_station_count": 9,
-  "in_use_station_count": 1,
+  "available_station_count": 8,
+  "in_use_station_count": 2,
   "points": {
     "FRALLEGO999071-1": {
       "label": "71-1",
-      "occupation": "libre",
-      "available_raw": 1,
+      "occupation": "occupe",
+      "available_raw": 2,
       "status_changed_at": "2026-12-30T18:15:33Z",
       "kilowatts": null,
       "plugshare_id": 3601318,
-      "occupied_since": null
+      "occupied_since": "2026-12-31T08:19:49Z"
     },
     "FRALLEGO999071-2": {
       "label": "71-2",
