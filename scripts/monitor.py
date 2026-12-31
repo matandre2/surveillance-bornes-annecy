@@ -207,10 +207,9 @@ def main():
             if is_state_transition(previous, current):
                 previous_display = display_occupation(previous)
                 current_display = display_occupation(current)
-                previous_dot = "🟢" if previous == "libre" else "🔴"
                 current_dot = "🟢" if current == "libre" else "🔴"
                 notification_lines.append(
-                    f"{current_dot} {label} : {previous_dot} {previous_display} → {current_dot} {current_display}"
+                    f"{current_dot} {label} : {previous_display} → {current_display}"
                 )
             else:
                 current_display = display_occupation(current)
