@@ -1,43 +1,43 @@
 {
   "points": {
     "FRALLEGO999071-1": {
-      "label": "999071-1",
+      "label": "71-1",
       "occupation": "libre",
       "available_raw": 1,
-      "status_changed_at": "2026-12-12T07:46:44Z",
+      "status_changed_at": "2026-12-30T18:15:33Z",
       "kilowatts": null,
       "plugshare_id": 3601318,
       "occupied_since": null
     },
     "FRALLEGO999071-2": {
-      "label": "999071-2",
-      "occupation": "libre",
-      "available_raw": 1,
-      "status_changed_at": "2026-12-26T21:08:27Z",
+      "label": "71-2",
+      "occupation": "occupe",
+      "available_raw": 2,
+      "status_changed_at": "2026-12-29T18:58:20Z",
       "kilowatts": 22,
       "plugshare_id": 2060393,
-      "occupied_since": null
+      "occupied_since": "2026-12-31T07:49:05Z"
     },
     "FRALLEGO999073-1": {
-      "label": "999073-1",
-      "occupation": "occupe",
-      "available_raw": 2,
-      "status_changed_at": "2026-12-14T06:22:20Z",
+      "label": "73-1",
+      "occupation": "libre",
+      "available_raw": 1,
+      "status_changed_at": "2026-12-29T18:58:20Z",
       "kilowatts": null,
       "plugshare_id": 3601320,
-      "occupied_since": "2026-12-28T15:31:58Z"
+      "occupied_since": null
     },
     "FRALLEGO999073-2": {
-      "label": "999073-2",
-      "occupation": "occupe",
-      "available_raw": 2,
-      "status_changed_at": "2026-12-17T04:17:56Z",
+      "label": "73-2",
+      "occupation": "libre",
+      "available_raw": 1,
+      "status_changed_at": "2026-12-30T18:15:33Z",
       "kilowatts": 22,
       "plugshare_id": 2060394,
-      "occupied_since": "2026-12-28T16:39:14Z"
+      "occupied_since": null
     }
   },
   "notifications_enabled": true,
-  "last_checked": "2026-12-28T16:53:49Z",
+  "last_checked": "2026-12-31T07:49:05Z",
   "source": "PlugShare via API.SH"
 }
